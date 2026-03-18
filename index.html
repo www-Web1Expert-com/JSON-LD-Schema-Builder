@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSON-LD FAQ Schema Generator</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #f4f4f5; color: #18181b; padding: 2rem; max-width: 800px; margin: 0 auto; }
+  .input-group { margin-bottom: 1rem; }
+  input, textarea { width: 100%; padding: 0.5rem; border: 1px solid #d4d4d8; font-family: inherit; }
+  button { background: #000; color: #fff; padding: 0.5rem 1rem; border: none; cursor: pointer; font-weight: bold; }
+  pre { background: #27272a; color: #10b981; padding: 1rem; overflow-x: auto; }
+  a { color: #2563eb; text-decoration: none; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h1>FAQ Schema Generator</h1>
+<p>Generate verifiable Schema.org JSON-LD arrays.</p>
+
+<div id="qa-fields">
+  <div class="input-group">
+    <input type="text" id="q1" placeholder="Question 1">
+    <textarea id="a1" placeholder="Answer 1"></textarea>
+  </div>
+</div>
+
+<button onclick="generateSchema()">Generate JSON-LD</button>
+
+<h2>Output Syntax</h2>
+<pre><code id="outputCode">&lt;!-- Code will render here --&gt;</code></pre>
+
+<p>Powered by <a href="https://share-ask.com" target="_blank">Share-Ask.com</a></p>
+
+<script>
+  function generateSchema() {
+    const q = document.getElementById('q1').value;
+    const a = document.getElementById('a1').value;
+    
+    const schema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": q,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": a
+        }
+      }]
+    };
+
+    const output = `<script type="application/ld+json">\n${JSON.stringify(schema, null, 2)}\n<\/script>`;
+    document.getElementById('outputCode').textContent = output;
+  }
+</script>
+</body>
+</html>
